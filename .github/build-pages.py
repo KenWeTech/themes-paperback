@@ -1,3 +1,5 @@
+from base64 import b64encode
+from zipfile import ZIP_DEFLATED, ZipFile
 from colorsys import hls_to_rgb, rgb_to_hls
 from copy import deepcopy
 import json
@@ -119,7 +121,7 @@ def convert_native(data):
     for colors in native.values():
         for mode in ('lightColor', 'darkColor'):
             color(colors[mode])
-    return native
+    return {**{key: deepcopy(data[key]) for key in ('description', 'creator') if key in data}, **native}
 
 
 def color(value):
@@ -153,7 +155,7 @@ def preview(colors, mode, version):
     style = ';'.join(f'--{role}:{value}' for role, value in colors.items())
     return f'''<div class="preview" data-mode="{mode}" data-pb-version="{version}" style="{style}"{' hidden' if mode == 'light' or version == '09' else ''}>
       <div class="mini-app"><div class="mini-bar"><span>Library</span><span class="mini-accent">●</span></div><div class="mini-body"><div class="mini-cover"><span>▤</span></div><div><strong>Title preview</strong><small>Secondary text</small><span class="mini-button">Read</span></div></div></div>
-      <div class="swatches">{''.join(f'<span class="swatch" style="--swatch:{value}" title="{escape(ROLES[role])}: {value}"><i></i><span>{escape(ROLES[role])}</span><code>{value}</code></span>' for role, value in colors.items() if role in ('accentColor','backgroundColor','foregroundColor','bodyTextColor','subtitleTextColor'))}</div>
+      <div class="swatches">{''.join(f'<span class="swatch" style="--swatch:{value}" title="{escape(ROLES[role])}: {value}"><i></i></span>' for role, value in colors.items() if role in ('accentColor','backgroundColor','foregroundColor','bodyTextColor','subtitleTextColor'))}</div>
     </div>'''
 
 
@@ -164,6 +166,7 @@ def main():
         raise SystemExit(f'Output already exists: {OUTPUT}. Use a fresh output directory.')
     OUTPUT.mkdir(parents=True)
     themes = []
+    payloads = {}
     for path in sorted(ROOT.glob('**/*.pbcolors')):
         rel = path.relative_to(ROOT)
         if any(part.startswith('.') or part in ('site', 'node_modules') for part in rel.parts):
@@ -179,6 +182,10 @@ def main():
         native_dest = OUTPUT / native_rel
         native_dest.parent.mkdir(parents=True, exist_ok=True)
         native_dest.write_text(json.dumps(native, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf-8')
+        for published, relative in ((dest, rel), (native_dest, native_rel)):
+            payloads[quote(relative.as_posix(), safe='/')] = b64encode(published.read_bytes()).decode('ascii')
+            with ZipFile(published.with_suffix('.zip'), 'w', ZIP_DEFLATED) as archive:
+                archive.write(published, published.name)
         themes.append({'path': rel.as_posix(), 'filename': path.name, 'folder': rel.parts[0] if len(rel.parts)>1 else 'Uncategorized', 'name': display_name(path.name), 'variant': variant(rel), 'description': data.get('description', ''), 'creator': data.get('creator', ''), 'colors': palette(data), 'nativePath': native_rel.as_posix(), 'nativeColors': palette(native, NATIVE_PREVIEW)})
     if not themes:
         raise SystemExit('No themes found.')
@@ -191,10 +198,10 @@ def main():
         for item in sorted(items, key=lambda t: (t['name'].casefold(), list(VARIANTS).index(t['variant']))):
             name = escape(item['name']); filename = escape(item['filename']); kind = VARIANTS[item['variant']]
             search = escape(' '.join((folder.replace('_',' '), item['name'], item['filename'], kind, item['variant'])).casefold(), quote=True)
-            cards.append(f'''<article class="theme" data-search="{search}" data-variant="{item['variant']}"><div class="theme-heading"><div><h3>{name}</h3><span class="variant">{kind}</span></div><a class="download" href="{quote(item['path'], safe='/')}" data-href-08="{quote(item['path'], safe='/')}" data-href-09="{quote(item['nativePath'], safe='/')}" download="{filename}" aria-label="Download {name}, {kind}">Download <span aria-hidden="true">↓</span></a></div>{preview(item['colors']['dark'],'dark','08')}{preview(item['colors']['light'],'light','08')}{preview(item['nativeColors']['dark'],'dark','09')}{preview(item['nativeColors']['light'],'light','09')}<details class="file"><summary>Theme file</summary><code>{filename}</code></details></article>''')
+            cards.append(f'''<article class="theme" data-search="{search}" data-variant="{item['variant']}"><div class="theme-heading"><div><h3>{name}</h3><span class="variant">{kind}</span></div><a class="download" href="{quote(item['path'], safe='/')}" data-href-08="{quote(item['path'], safe='/')}" data-href-09="{quote(item['nativePath'], safe='/')}" download="{filename}" aria-label="Download {name}, {kind}">Download <span aria-hidden="true">↓</span></a></div>{preview(item['colors']['dark'],'dark','08')}{preview(item['colors']['light'],'light','08')}{preview(item['nativeColors']['dark'],'dark','09')}{preview(item['nativeColors']['light'],'light','09')}<details class="file"><summary>Theme file</summary><code>{filename}</code><div class="file-actions"><button type="button" class="share-theme" hidden>Share theme</button><a class="zip-download" href="{quote(str(Path(item['path']).with_suffix('.zip')), safe='/')}" data-href-08="{quote(str(Path(item['path']).with_suffix('.zip')), safe='/')}" data-href-09="{quote(str(Path(item['nativePath']).with_suffix('.zip')), safe='/')}" download="{escape(Path(item['filename']).with_suffix('.zip').name)}">Download ZIP</a></div><p class="share-status" role="status" hidden></p></details></article>''')
         sections.append(f'''<section class="family"><div class="family-title"><h2>{escape(folder.replace('_',' '))}</h2><span>{len(items)} {'variant' if len(items)==1 else 'variants'}</span></div><div class="theme-grid">{''.join(cards)}</div></section>''')
     template = (ROOT / '.github' / 'themes-page.html').read_text(encoding='utf-8')
-    for key, val in {'{{CATALOG}}': ''.join(sections), '{{COUNT}}': str(len(themes)), '{{FAMILIES}}': str(len(groups))}.items():
+    for key, val in {'{{CATALOG}}': ''.join(sections), '{{COUNT}}': str(len(themes)), '{{FAMILIES}}': str(len(groups)), '{{PAYLOADS}}': json.dumps(payloads, separators=(',', ':')).replace('<', '\\u003c')}.items():
         template = template.replace(key, val)
     (OUTPUT / 'index.html').write_text(template, encoding='utf-8')
     (OUTPUT / 'themes.json').write_text(json.dumps(themes, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
