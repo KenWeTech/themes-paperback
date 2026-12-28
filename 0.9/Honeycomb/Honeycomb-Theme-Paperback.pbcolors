@@ -1,0 +1,282 @@
+{
+  "accent": {
+    "lightColor": {
+      "red": 0.88,
+      "green": 0.58,
+      "blue": 0.1,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.96,
+      "green": 0.72,
+      "blue": 0.28,
+      "alpha": 1
+    }
+  },
+  "primary": {
+    "lightColor": {
+      "red": 0.88,
+      "green": 0.58,
+      "blue": 0.1,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.96,
+      "green": 0.72,
+      "blue": 0.28,
+      "alpha": 1
+    }
+  },
+  "background": {
+    "lightColor": {
+      "red": 0.98,
+      "green": 0.96,
+      "blue": 0.93,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.1,
+      "green": 0.07,
+      "blue": 0.05,
+      "alpha": 1
+    }
+  },
+  "foreground": {
+    "lightColor": {
+      "red": 0.89,
+      "green": 0.84,
+      "blue": 0.78,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.16,
+      "green": 0.12,
+      "blue": 0.09,
+      "alpha": 1
+    }
+  },
+  "border": {
+    "lightColor": {
+      "red": 0.82,
+      "green": 0.76,
+      "blue": 0.68,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.25,
+      "green": 0.18,
+      "blue": 0.14,
+      "alpha": 1
+    }
+  },
+  "text": {
+    "lightColor": {
+      "red": 0.16,
+      "green": 0.1,
+      "blue": 0.05,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.98,
+      "green": 0.96,
+      "blue": 0.92,
+      "alpha": 1
+    }
+  },
+  "textSecondary": {
+    "lightColor": {
+      "red": 0.42,
+      "green": 0.3,
+      "blue": 0.18,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.8,
+      "green": 0.72,
+      "blue": 0.64,
+      "alpha": 1
+    }
+  },
+  "textTertiary": {
+    "lightColor": {
+      "red": 0.42,
+      "green": 0.3,
+      "blue": 0.18,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.8,
+      "green": 0.72,
+      "blue": 0.64,
+      "alpha": 1
+    }
+  },
+  "secondary": {
+    "lightColor": {
+      "red": 0.88,
+      "green": 0.58,
+      "blue": 0.1,
+      "alpha": 0.2
+    },
+    "darkColor": {
+      "red": 0.96,
+      "green": 0.72,
+      "blue": 0.28,
+      "alpha": 0.25
+    }
+  },
+  "overlay": {
+    "lightColor": {
+      "red": 0.56,
+      "green": 0.46,
+      "blue": 0.38,
+      "alpha": 0.25
+    },
+    "darkColor": {
+      "red": 0.42,
+      "green": 0.34,
+      "blue": 0.28,
+      "alpha": 0.3
+    }
+  },
+  "separator": {
+    "lightColor": {
+      "red": 0.88,
+      "green": 0.58,
+      "blue": 0.1,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.96,
+      "green": 0.72,
+      "blue": 0.28,
+      "alpha": 1
+    }
+  },
+  "primaryText": {
+    "lightColor": {
+      "red": 0.16,
+      "green": 0.1,
+      "blue": 0.05,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.18,
+      "green": 0.08,
+      "blue": 0.02,
+      "alpha": 1
+    }
+  },
+  "secondaryText": {
+    "lightColor": {
+      "red": 0.16,
+      "green": 0.1,
+      "blue": 0.05,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.98,
+      "green": 0.96,
+      "blue": 0.92,
+      "alpha": 1
+    }
+  },
+  "tertiary": {
+    "lightColor": {
+      "red": 0.966667,
+      "green": 0.933333,
+      "blue": 0.883333,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.133333,
+      "green": 0.093333,
+      "blue": 0.066667,
+      "alpha": 1
+    }
+  },
+  "tertiaryText": {
+    "lightColor": {
+      "red": 0.42,
+      "green": 0.3,
+      "blue": 0.18,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.8,
+      "green": 0.72,
+      "blue": 0.64,
+      "alpha": 1
+    }
+  },
+  "success": {
+    "lightColor": {
+      "red": 0.086954,
+      "green": 0.511046,
+      "blue": 0.1435,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.308421,
+      "green": 0.891579,
+      "blue": 0.386175,
+      "alpha": 1
+    }
+  },
+  "warning": {
+    "lightColor": {
+      "red": 0.605224,
+      "green": 0.398898,
+      "blue": 0.068776,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.96,
+      "green": 0.72,
+      "blue": 0.28,
+      "alpha": 1
+    }
+  },
+  "error": {
+    "lightColor": {
+      "red": 0.64949,
+      "green": 0.170213,
+      "blue": 0.11051,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.891579,
+      "green": 0.376342,
+      "blue": 0.308421,
+      "alpha": 1
+    }
+  },
+  "alert": {
+    "lightColor": {
+      "red": 0.64949,
+      "green": 0.170213,
+      "blue": 0.11051,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.891579,
+      "green": 0.376342,
+      "blue": 0.308421,
+      "alpha": 1
+    }
+  },
+  "alertText": {
+    "lightColor": {
+      "red": 0.98,
+      "green": 0.96,
+      "blue": 0.92,
+      "alpha": 1
+    },
+    "darkColor": {
+      "red": 0.18,
+      "green": 0.08,
+      "blue": 0.02,
+      "alpha": 1
+    }
+  }
+}
