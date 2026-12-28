@@ -1684,7 +1684,7 @@
     "colors": {
       "light": {
         "accentColor": "#F25270",
-        "backgroundColor": "#000000",
+        "backgroundColor": "#F2FAF5",
         "foregroundColor": "#E0EDE6",
         "titleTextColor": "#0D9103",
         "bodyTextColor": "#0D9103",
@@ -1707,7 +1707,7 @@
     "nativeColors": {
       "light": {
         "accentColor": "#F25270",
-        "backgroundColor": "#000000",
+        "backgroundColor": "#F2FAF5",
         "foregroundColor": "#E0EDE6",
         "titleTextColor": "#0D9103",
         "bodyTextColor": "#0D9103",
