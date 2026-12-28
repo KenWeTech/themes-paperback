@@ -378,60 +378,6 @@
     }
   },
   {
-    "path": "Dark_Green/Black_Dark_Mode/Hunter-Green-Theme-BDM-Paperback.pbcolors",
-    "filename": "Hunter-Green-Theme-BDM-Paperback.pbcolors",
-    "folder": "Dark_Green",
-    "name": "Hunter Green",
-    "variant": "bdm",
-    "description": "Dark green theme with black dark mode for Paperback.",
-    "creator": "KenWeTech",
-    "colors": {
-      "light": {
-        "accentColor": "#234D34",
-        "backgroundColor": "#EBF0EC",
-        "foregroundColor": "#D2D7D3",
-        "titleTextColor": "#1E2821",
-        "bodyTextColor": "#1E2821",
-        "subtitleTextColor": "#465049",
-        "accentTextColor": "#F2F5F2",
-        "borderColor": "#D2D7D3"
-      },
-      "dark": {
-        "accentColor": "#3D7D57",
-        "backgroundColor": "#000000",
-        "foregroundColor": "#242D27",
-        "titleTextColor": "#F2F5F2",
-        "bodyTextColor": "#F2F5F2",
-        "subtitleTextColor": "#BEC8C0",
-        "accentTextColor": "#151C17",
-        "borderColor": "#37463C"
-      }
-    },
-    "nativePath": "0.9/Dark_Green/Black_Dark_Mode/Hunter-Green-Theme-BDM-Paperback.pbcolors",
-    "nativeColors": {
-      "light": {
-        "accentColor": "#234D34",
-        "backgroundColor": "#EBF0EC",
-        "foregroundColor": "#D2D7D3",
-        "titleTextColor": "#1E2821",
-        "bodyTextColor": "#1E2821",
-        "subtitleTextColor": "#465049",
-        "accentTextColor": "#F2F5F2",
-        "borderColor": "#D2D7D3"
-      },
-      "dark": {
-        "accentColor": "#3D7D57",
-        "backgroundColor": "#000000",
-        "foregroundColor": "#242D27",
-        "titleTextColor": "#F2F5F2",
-        "bodyTextColor": "#F2F5F2",
-        "subtitleTextColor": "#BEC8C0",
-        "accentTextColor": "#F2F6F3",
-        "borderColor": "#37463C"
-      }
-    }
-  },
-  {
     "path": "Dark_Green/Dark-Green-Theme-Paperback.pbcolors",
     "filename": "Dark-Green-Theme-Paperback.pbcolors",
     "folder": "Dark_Green",
