@@ -1,4 +1,6 @@
 {
+  "description": "Light blue theme with black dark mode for Paperback.",
+  "creator": "KenWeTech",
   "accent": {
     "lightColor": {
       "red": 0.11764705882352941,

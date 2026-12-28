@@ -1,4 +1,6 @@
 {
+  "description": "Honeycomb inspired theme for Paperback.",
+  "creator": "KenWeTech",
   "accent": {
     "lightColor": {
       "red": 0.88,

@@ -1,4 +1,6 @@
 {
+  "description": "Rasta inspired theme with black dark mode for Paperback.",
+  "creator": "KenWeTech",
   "accent": {
     "lightColor": {
       "red": 0.85,
